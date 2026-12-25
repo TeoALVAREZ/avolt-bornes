@@ -2,15 +2,16 @@
   "format": 2,
   "date": "2026-12-25",
   "france": {
-    "size": 1549470,
-    "places": 42475,
-    "points": 193289,
-    "live": 123613
+    "size": 1549990,
+    "places": 42494,
+    "points": 193342,
+    "live": 123651
   },
   "europe": {
-    "size": 3240076,
-    "places": 175388,
-    "points": 554223,
+    "size": 3228702,
+    "places": 174630,
+    "points": 552001,
     "live": 0
-  }
+  },
+  "commit": "65c2905d5ab119d79f2df5c59b7c2700c4a7091b"
 }
