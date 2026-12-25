@@ -1,0 +1,39 @@
+# Refabrique la base des bornes et la publie. Gratuit et sans clé : GitHub prête un jeton
+# le temps du passage, limité à ce dépôt.
+# Si une source est en panne ou incomplète, le passage échoue et rien n'est remplacé.
+name: Actualiser les bornes
+
+on:
+  schedule:
+    - cron: '23 3 * * 1,4' # lundi et jeudi, vers 4 h ou 5 h à Paris
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bornes
+  cancel-in-progress: false
+
+jobs:
+  bornes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      # Le résumé précédent sert de garde-fou : une base qui aurait fondu n'est pas publiée.
+      - name: Fabriquer
+        run: |
+          mkdir base
+          if [ -f bornes.json ]; then cp bornes.json base/; fi
+          node --max-old-space-size=6144 bornes.mjs sources base
+
+      - name: Publier
+        run: node publier.mjs base "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"

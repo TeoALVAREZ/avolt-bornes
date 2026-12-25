@@ -1,0 +1,17 @@
+Base des bornes (france.bin, europe.bin, bornes.json)
+
+This database is made available under the Open Database License:
+https://opendatacommons.org/licenses/odbl/1-0/
+Any rights in individual contents of the database are licensed under the
+Database Contents License: https://opendatacommons.org/licenses/dbcl/1-0/
+
+Contains information from:
+- OpenStreetMap, © OpenStreetMap contributors, ODbL
+  https://www.openstreetmap.org/copyright
+- Base nationale des points de recharge pour véhicules électriques (France),
+  transport.data.gouv.fr, Licence Ouverte 2.0
+- Ladesäulenregister, Bundesnetzagentur.de, CC BY 4.0
+- NDW, opendata.ndw.nu (Pays-Bas)
+- geo.api.gouv.fr, Licence Ouverte 2.0
+- GeoNames, www.geonames.org, CC BY 4.0
+The sources have been merged, simplified and grouped by place.

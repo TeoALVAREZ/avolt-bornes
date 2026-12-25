@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "date": "2026-12-25",
+  "france": {
+    "size": 1549470,
+    "places": 42475,
+    "points": 193289,
+    "live": 123613
+  },
+  "europe": {
+    "size": 3240076,
+    "places": 175388,
+    "points": 554223,
+    "live": 0
+  }
+}
