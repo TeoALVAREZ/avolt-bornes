@@ -228,9 +228,11 @@ const ALIAS = [
   [/bouygues/i, 'Bouygues Énergies'], [/eiffage/i, 'Eiffage Énergie'], [/citeos/i, 'Citeos'], [/porsche/i, 'Porsche'], [/milence/i, 'Milence'], [/(super|hyper|syst[eè]me) ?u\b/i, 'Système U'],
   [/partage ma borne/i, 'Partage Ma Borne'], [/zeenco/i, 'Zeenco'], [/bornevo/i, 'Bornevo'], [/^sor[ée]gies/i, 'Sorégies'], [/\bla ?recharge\b/i, 'La Recharge'], [/e-?motum/i, 'e-motum'],
   [/saint-[ée]tienne/i, 'Saint-Étienne Métropole'], [/^seeyousun/i, 'SeeYouSun'], [/evzen/i, 'EVzen'], [/qwello/i, 'Qwello'], [/e-?flux/i, 'E-Flux by Road'], [/^carglass/i, 'Carglass'], [/^edf-/i, 'EDF'],
-  [/chargepoint/i, 'ChargePoint'], [/vattenfall/i, 'Vattenfall InCharge'], [/e\.on/i, 'E.ON'], [/\bewe go/i, 'EWE Go'], [/pod ?point/i, 'Pod Point'], [/instavolt/i, 'InstaVolt'], [/gridserve/i, 'Gridserve'],
+  [/\bie ?charge\b/i, 'IECharge'], [/chargepoint/i, 'ChargePoint'], [/vattenfall/i, 'Vattenfall InCharge'], [/e\.on/i, 'E.ON'], [/\bewe go/i, 'EWE Go'], [/pod ?point/i, 'Pod Point'], [/instavolt/i, 'InstaVolt'], [/gridserve/i, 'Gridserve'],
 ];
 const NOTHING = /^(inconnu|mairie|non concern[ée]|n\/?a|null|none|unknown|aucun|sans|-|\.|\d+|[a-z]+_\d+)?$/i;
+/** Réseaux qui exploitent leurs propres stations, mais déclarent souvent comme enseigne la ville, la rue, le parking ou leur prestataire. */
+const OWN_NETWORK = /\bie ?charge\b|shell recharge|plenitude|^electra\b|^e\.? ?leclerc\b/i;
 function brandOf(...names) {
   for (const raw of names) {
     let s = String(raw ?? '').replace(/\s+/g, ' ').trim();
@@ -312,7 +314,9 @@ for await (const row of csv(file('fr', 'statique.csv'), ',')) {
   const id = v('id_pdc_itinerance');
   // `delete` : un point écrit deux fois n'est suivi qu'à un endroit.
   const live = followed.delete(id) ? print(id) : null;
-  raw.push({ ...p, country: 'FR', code, brand: brandOf(v('nom_enseigne'), v('nom_operateur'), v('nom_amenageur')), kw, n: 1, reserved: v('condition_acces') === 'Accès réservé', live });
+  const names = [v('nom_enseigne'), v('nom_operateur'), v('nom_amenageur')];
+  const brand = OWN_NETWORK.test(names[1]) ? brandOf(names[1]) : brandOf(...names);
+  raw.push({ ...p, country: 'FR', code, brand, kw, n: 1, reserved: v('condition_acces') === 'Accès réservé', live });
 }
 const french = raw.length;
 
