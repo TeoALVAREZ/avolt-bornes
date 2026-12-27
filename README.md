@@ -11,6 +11,7 @@ twice a week for the Alvolt Android app. Free to reuse under the ODbL.*
 | [`bornes.json`](bornes.json) | date, nombre de lieux et commit où prendre les fichiers |
 | [`france.bin`](../../raw/base/france.bin) | France, Monaco et Andorre |
 | [`europe.bin`](../../raw/base/europe.bin) | Belgique, Luxembourg, Suisse, Italie, Espagne, Portugal, Allemagne, Pays-Bas, Autriche, Royaume-Uni |
+| [`tarifs.json`](tarifs.json) | prix de l'électricité en France, pour estimer le coût d'une recharge à la maison |
 
 Les fichiers `.bin` sont dans la branche `base`, toujours réduite à la dernière version.
 
@@ -30,6 +31,27 @@ gardant la même licence. Elle est fournie telle quelle, sans garantie : vérifi
     node --max-old-space-size=4096 bornes.mjs sources base
 
 Node 22 ou plus récent, sans rien installer. Environ 350 Mo sont téléchargés dans `sources`.
+
+## Tarifs d'électricité
+
+Un second robot (dossier `tarifs`) relit chaque mercredi et chaque samedi :
+
+- le tarif réglementé (Base, Heures creuses, Tempo) et les taxes, dans les fichiers de la
+  [CRE](https://www.data.gouv.fr/datasets/historique-des-tarifs-reglementes-de-vente-delectricite-pour-les-consommateurs-residentiels)
+  sur data.gouv.fr, qui n'indiquent pas de licence ;
+- les offres à horaires, à saisons ou à jours moins chers d'EDF, Octopus Energy, TotalEnergies, ENGIE et
+  Primeo Énergie, dans leurs grilles officielles en PDF. L'adresse de chacune est dans le champ `source`.
+
+Une grille illisible ou un prix invraisemblable : l'offre garde ses anciens prix (`checked` dit quand elle a été
+lue pour la dernière fois) et le passage est signalé en erreur.
+
+    cd tarifs && npm ci && cd .. && node tarifs/tarifs.mjs tarifs.json nouveau.json
+
+`grids` contient les grilles successives d'une offre, en € hors taxes par kWh ; prix TTC = (hors taxes + `tax`
+de la période) × 1,2. `slots` dit quand chaque prix s'applique : le premier créneau qui convient l'emporte.
+
+Ces prix sont donnés à titre indicatif et ne remplacent pas une facture. Les noms des offres appartiennent à
+leurs fournisseurs, qui n'ont pas participé à ce relevé.
 
 ## Format
 

@@ -1,0 +1,57 @@
+# Relit les prix de l'électricité chez la CRE et les fournisseurs, puis publie tarifs.json.
+# Gratuit et sans clé, comme « Actualiser les bornes ».
+# Une grille illisible garde ses anciens prix : le reste est publié quand même, puis le passage
+# échoue exprès, pour que GitHub prévienne par e-mail.
+name: Actualiser les tarifs
+
+on:
+  schedule:
+    - cron: '41 4 * * 3,6' # mercredi et samedi, vers 5 h ou 6 h à Paris
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Même file que les bornes : les deux robots écrivent sur « main ».
+concurrency:
+  group: bornes
+  cancel-in-progress: false
+
+jobs:
+  tarifs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Installer le lecteur de PDF
+        working-directory: tarifs
+        run: npm ci --ignore-scripts
+
+      - name: Relire les prix
+        id: lire
+        continue-on-error: true
+        run: node tarifs/tarifs.mjs tarifs.json nouveau.json
+
+      - name: Publier
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          test -s nouveau.json
+          mv nouveau.json tarifs.json
+          git add tarifs.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m "Tarifs du $(date +%F)"
+          git push -q "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:main
+
+      - name: Signaler une grille non lue
+        if: steps.lire.outcome == 'failure'
+        run: |
+          echo "Une grille n'a pas pu être lue : voir « Relire les prix »."
+          exit 1

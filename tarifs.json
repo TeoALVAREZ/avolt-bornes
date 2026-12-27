@@ -1,0 +1,168 @@
+{
+ "format": 1,
+ "date": "2026-12-27",
+ "periods": [
+  {
+   "from": "2025-02-01",
+   "base": [ 0.2016, 0.2016 ],
+   "hphc": [ 0.1696, 0.2146 ],
+   "tempo": { "BLUE": [ 0.1287, 0.1552 ], "WHITE": [ 0.1447, 0.1792 ], "RED": [ 0.1518, 0.6586 ] },
+   "tax": 0.0337
+  },
+  {
+   "from": "2025-08-01",
+   "base": [ 0.1952, 0.1952 ],
+   "hphc": [ 0.1635, 0.2081 ],
+   "tempo": { "BLUE": [ 0.1232, 0.1494 ], "WHITE": [ 0.1391, 0.173 ], "RED": [ 0.146, 0.6468 ] },
+   "tax": 0.02998
+  },
+  {
+   "from": "2026-02-01",
+   "base": [ 0.194, 0.1927 ],
+   "hphc": [ 0.1578, 0.2065 ],
+   "tempo": { "BLUE": [ 0.1325, 0.1612 ], "WHITE": [ 0.1499, 0.1871 ], "RED": [ 0.1575, 0.706 ] },
+   "tax": 0.03085
+  },
+  {
+   "from": "2026-08-01",
+   "base": [ 0.2001, 0.1985 ],
+   "hphc": [ 0.1589, 0.2142 ],
+   "tempo": { "BLUE": [ 0.1356, 0.1654 ], "WHITE": [ 0.1536, 0.1921 ], "RED": [ 0.1615, 0.7295 ] },
+   "tax": 0.03062
+  }
+ ],
+ "offers": [
+  {
+   "id": "vert-auto",
+   "supplier": "EDF",
+   "name": "Vert Électrique Auto",
+   "kind": "free",
+   "slots": [ { "row": "year", "tier": "off", "hours": "own" }, { "row": "year", "tier": "full" } ],
+   "grids": [ { "from": "2026-09-15", "ht": { "year.off": 0.08488, "year.full": 0.16971 } } ],
+   "source": "https://particulier.edf.fr/content/dam/2-Actifs/Documents/Offres/grille-prix-vert-electrique-auto.pdf",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "zen-estival",
+   "supplier": "EDF",
+   "name": "Zen Estival",
+   "kind": "free",
+   "slots": [ { "row": "summer", "tier": "super", "months": [ 4, 5, 6, 7, 8, 9, 10 ], "hours": [ [ "11:00", "18:00" ] ] }, { "row": "summer", "tier": "off", "months": [ 4, 5, 6, 7, 8, 9, 10 ], "hours": [ [ "22:00", "07:00" ] ] }, { "row": "summer", "tier": "full", "months": [ 4, 5, 6, 7, 8, 9, 10 ] }, { "row": "winter", "tier": "super", "months": [ 11, 12, 1, 2, 3 ], "hours": [ [ "22:00", "07:00" ] ] }, { "row": "winter", "tier": "off", "months": [ 11, 12, 1, 2, 3 ], "hours": [ [ "11:00", "18:00" ] ] }, { "row": "winter", "tier": "full", "months": [ 11, 12, 1, 2, 3 ] } ],
+   "grids": [ { "from": "2026-09-15", "ht": { "summer.super": 0.05196, "summer.off": 0.08646, "summer.full": 0.10171, "winter.super": 0.13538, "winter.off": 0.14696, "winter.full": 0.19621 } } ],
+   "source": "https://particulier.edf.fr/content/dam/2-Actifs/Documents/Offres/grille-prix-zen-estival.pdf",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "zen-we",
+   "supplier": "EDF",
+   "name": "Zen Week-End",
+   "kind": "free",
+   "slots": [ { "row": "rest", "tier": "off", "days": "rest" }, { "row": "week", "tier": "full" } ],
+   "grids": [ { "from": "2026-09-15", "ht": { "week.full": 0.1598, "rest.off": 0.11188 } } ],
+   "source": "https://particulier.edf.fr/content/dam/2-Actifs/Documents/Offres/grille-prix-zen-week-end.pdf",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "zen-we-hc",
+   "supplier": "EDF",
+   "name": "Zen Week-End + HC",
+   "kind": "free",
+   "slots": [ { "row": "rest", "tier": "off", "days": "rest" }, { "row": "week", "tier": "off", "hours": "own" }, { "row": "week", "tier": "full" } ],
+   "grids": [ { "from": "2026-09-15", "ht": { "week.off": 0.11621, "week.full": 0.16596, "rest.off": 0.11621 } } ],
+   "source": "https://particulier.edf.fr/content/dam/2-Actifs/Documents/Offres/grille-prix-zen-week-end.pdf",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "zen-we-plus",
+   "supplier": "EDF",
+   "name": "Zen Week-End Plus",
+   "kind": "free",
+   "pick": [ 1, 3, 5 ],
+   "slots": [ { "row": "rest", "tier": "off", "days": "rest" }, { "row": "chosen", "tier": "off", "days": "chosen" }, { "row": "week", "tier": "full" } ],
+   "grids": [ { "from": "2026-09-15", "ht": { "week.full": 0.15763, "rest.off": 0.1103, "chosen.off": 0.1103 } } ],
+   "source": "https://particulier.edf.fr/content/dam/2-Actifs/Documents/Offres/grille-prix-zen-week-end-plus.pdf",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "zen-we-plus-hc",
+   "supplier": "EDF",
+   "name": "Zen Week-End Plus + HC",
+   "kind": "free",
+   "pick": [ 1, 3, 5 ],
+   "slots": [ { "row": "rest", "tier": "off", "days": "rest" }, { "row": "chosen", "tier": "off", "days": "chosen" }, { "row": "week", "tier": "off", "hours": "own" }, { "row": "week", "tier": "full" } ],
+   "grids": [ { "from": "2026-09-15", "ht": { "week.off": 0.11363, "week.full": 0.16221, "rest.off": 0.11363, "chosen.off": 0.11363 } } ],
+   "source": "https://particulier.edf.fr/content/dam/2-Actifs/Documents/Offres/grille-prix-zen-week-end-plus.pdf",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "octo",
+   "supplier": "Octopus Energy",
+   "name": "OctoSaisons",
+   "kind": "fixed",
+   "slots": [ { "row": "summer", "tier": "off", "months": [ 4, 5, 6, 7, 8, 9, 10 ], "hours": [ [ "21:00", "07:00" ], [ "11:00", "17:00" ] ] }, { "row": "summer", "tier": "full", "months": [ 4, 5, 6, 7, 8, 9, 10 ] }, { "row": "winter", "tier": "off", "months": [ 11, 12, 1, 2, 3 ], "hours": [ [ "21:00", "07:00" ] ] }, { "row": "red", "tier": "full", "months": [ 11, 12, 1, 2, 3 ], "colors": [ "RED" ] }, { "row": "winter", "tier": "full", "months": [ 11, 12, 1, 2, 3 ], "colors": [ "BLUE", "WHITE" ] } ],
+   "grids": [ { "from": "2026-04-13", "ht": { "summer.off": 0.0796, "summer.full": 0.1004, "winter.off": 0.1004, "winter.full": 0.1251, "red.off": 0.1004, "red.full": 0.5082 } }, { "from": "2026-08-01", "ht": { "summer.off": 0.0824, "summer.full": 0.104, "winter.off": 0.104, "winter.full": 0.1295, "red.off": 0.104, "red.full": 0.5082 } } ],
+   "source": "https://a.storyblok.com/f/151412/x/0d23dec94c/grille-tarifaire-octosaisons.pdf",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "octo-eco",
+   "supplier": "Octopus Energy",
+   "name": "Éco Fixe 2 saisons",
+   "kind": "fixed",
+   "slots": [ { "row": "summer", "tier": "full", "months": [ 4, 5, 6, 7, 8, 9, 10 ] }, { "row": "winter", "tier": "full", "months": [ 11, 12, 1, 2, 3 ] } ],
+   "grids": [ { "from": "2026-08-12", "ht": { "summer.full": 0.1116, "winter.full": 0.1565 }, "big": { "summer.full": 0.1146, "winter.full": 0.1591 } } ],
+   "source": "https://a.storyblok.com/f/151412/x/f9e6edf063/grille-tarifaire-eco-fixe-aout-26-base.pdf",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "octo-eco-hc",
+   "supplier": "Octopus Energy",
+   "name": "Éco Fixe 2 saisons HC",
+   "kind": "fixed",
+   "slots": [ { "row": "summer", "tier": "off", "months": [ 4, 5, 6, 7, 8, 9, 10 ], "hours": "own" }, { "row": "summer", "tier": "full", "months": [ 4, 5, 6, 7, 8, 9, 10 ] }, { "row": "winter", "tier": "off", "months": [ 11, 12, 1, 2, 3 ], "hours": "own" }, { "row": "winter", "tier": "full", "months": [ 11, 12, 1, 2, 3 ] } ],
+   "grids": [ { "from": "2026-08-12", "ht": { "summer.off": 0.0814, "summer.full": 0.1183, "winter.off": 0.1171, "winter.full": 0.1701 }, "big": { "summer.off": 0.0865, "summer.full": 0.1257, "winter.off": 0.1201, "winter.full": 0.1745 } } ],
+   "source": "https://a.storyblok.com/f/151412/x/d505811345/grille-tarifaire-ecofixe-aout-26-hphc.pdf",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "charge-heures",
+   "supplier": "TotalEnergies",
+   "name": "Charge’Heures",
+   "kind": "free",
+   "slots": [ { "row": "year", "tier": "super", "hours": [ [ "02:00", "06:00" ] ] }, { "row": "year", "tier": "off", "hours": [ [ "23:00", "02:00" ], [ "06:00", "07:00" ] ] }, { "row": "year", "tier": "full" } ],
+   "grids": [ { "from": "2026-12-01", "ht": { "year.super": 0.0806, "year.off": 0.1007, "year.full": 0.1612 } } ],
+   "source": "https://www.totalenergies.fr/fileadmin/Digital/Groupe/PDF/Documents_contractuels/Particuliers/Tarifs_TotalEnergies/fr/grille-tarifaire-charge-heures-particuliers.pdf",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "access-hc",
+   "supplier": "TotalEnergies",
+   "name": "Access HC",
+   "kind": "indexed",
+   "slots": [ { "row": "year", "tier": "off", "hours": "own" }, { "row": "year", "tier": "full" } ],
+   "grids": [ { "from": "2026-12-01", "ht": { "year.off": 0.0916, "year.full": 0.1331 } } ],
+   "source": "https://www.totalenergies.fr/fileadmin/Digital/Groupe/PDF/Documents_contractuels/Particuliers/Tarifs_TotalEnergies/fr/grille-tarifaire-access-particuliers.pdf",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "elec-car",
+   "supplier": "ENGIE",
+   "name": "Elec’Car 1 an",
+   "kind": "indexed",
+   "slots": [ { "row": "year", "tier": "off", "hours": "own" }, { "row": "year", "tier": "full" } ],
+   "grids": [ { "from": "2026-08-01", "ht": { "year.off": 0.09587, "year.full": 0.19173 } } ],
+   "source": "https://particuliers.engie.fr/content/dam/pdf/fiches-descriptives/fiche-descriptive-elec-car.pdf",
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "primeo-hc",
+   "supplier": "Primeo Énergie",
+   "name": "Essentielle Verte HC",
+   "kind": "indexed",
+   "slots": [ { "row": "year", "tier": "off", "hours": "own" }, { "row": "year", "tier": "full" } ],
+   "grids": [ { "from": "2026-08-01", "ht": { "year.off": 0.09671, "year.full": 0.14051 } } ],
+   "source": "https://particuliers.primeo-energie.fr/wp-content/uploads/GT-FD-Offre-Essentielle-Verte.pdf",
+   "checked": "2026-12-27"
+  }
+ ]
+}

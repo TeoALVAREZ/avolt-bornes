@@ -1,0 +1,9 @@
+{
+  "name": "tarifs-electricite",
+  "private": true,
+  "type": "module",
+  "description": "Relève les prix officiels de l'électricité en France",
+  "dependencies": {
+    "pdfjs-dist": "6.5.438"
+  }
+}
