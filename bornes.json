@@ -1,17 +1,17 @@
 {
   "format": 2,
-  "date": "2026-12-25",
+  "date": "2026-12-28",
   "france": {
-    "size": 1549990,
-    "places": 42494,
-    "points": 193342,
-    "live": 123651
+    "size": 1540957,
+    "places": 42455,
+    "points": 192985,
+    "live": 123758
   },
   "europe": {
-    "size": 3228702,
-    "places": 174630,
-    "points": 552001,
+    "size": 3242061,
+    "places": 175491,
+    "points": 554758,
     "live": 0
   },
-  "commit": "65c2905d5ab119d79f2df5c59b7c2700c4a7091b"
+  "commit": "2aa8f97760193ee88bebaf700fa7e94c5ed467c7"
 }
