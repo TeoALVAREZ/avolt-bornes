@@ -1,6 +1,6 @@
 {
  "format": 1,
- "date": "2026-12-30",
+ "date": "2027-01-02",
  "periods": [
   {
    "from": "2025-02-01",
@@ -102,7 +102,7 @@
    "slots": [ { "row": "summer", "tier": "off", "months": [ 4, 5, 6, 7, 8, 9, 10 ], "hours": [ [ "21:00", "07:00" ], [ "11:00", "17:00" ] ] }, { "row": "summer", "tier": "full", "months": [ 4, 5, 6, 7, 8, 9, 10 ] }, { "row": "winter", "tier": "off", "months": [ 11, 12, 1, 2, 3 ], "hours": [ [ "21:00", "07:00" ] ] }, { "row": "red", "tier": "full", "months": [ 11, 12, 1, 2, 3 ], "colors": [ "RED" ] }, { "row": "winter", "tier": "full", "months": [ 11, 12, 1, 2, 3 ], "colors": [ "BLUE", "WHITE" ] } ],
    "grids": [ { "from": "2026-04-13", "ht": { "summer.off": 0.0796, "summer.full": 0.1004, "winter.off": 0.1004, "winter.full": 0.1251, "red.off": 0.1004, "red.full": 0.5082 } }, { "from": "2026-08-01", "ht": { "summer.off": 0.0824, "summer.full": 0.104, "winter.off": 0.104, "winter.full": 0.1295, "red.off": 0.104, "red.full": 0.5082 } } ],
    "source": "https://a.storyblok.com/f/151412/x/0d23dec94c/grille-tarifaire-octosaisons.pdf",
-   "checked": "2026-12-30"
+   "checked": "2027-01-02"
   },
   {
    "id": "octo-eco",
@@ -112,7 +112,7 @@
    "slots": [ { "row": "summer", "tier": "full", "months": [ 4, 5, 6, 7, 8, 9, 10 ] }, { "row": "winter", "tier": "full", "months": [ 11, 12, 1, 2, 3 ] } ],
    "grids": [ { "from": "2026-08-12", "ht": { "summer.full": 0.1116, "winter.full": 0.1565 }, "big": { "summer.full": 0.1146, "winter.full": 0.1591 } } ],
    "source": "https://a.storyblok.com/f/151412/x/f9e6edf063/grille-tarifaire-eco-fixe-aout-26-base.pdf",
-   "checked": "2026-12-30"
+   "checked": "2027-01-02"
   },
   {
    "id": "octo-eco-hc",
@@ -122,7 +122,7 @@
    "slots": [ { "row": "summer", "tier": "off", "months": [ 4, 5, 6, 7, 8, 9, 10 ], "hours": "own" }, { "row": "summer", "tier": "full", "months": [ 4, 5, 6, 7, 8, 9, 10 ] }, { "row": "winter", "tier": "off", "months": [ 11, 12, 1, 2, 3 ], "hours": "own" }, { "row": "winter", "tier": "full", "months": [ 11, 12, 1, 2, 3 ] } ],
    "grids": [ { "from": "2026-08-12", "ht": { "summer.off": 0.0814, "summer.full": 0.1183, "winter.off": 0.1171, "winter.full": 0.1701 }, "big": { "summer.off": 0.0865, "summer.full": 0.1257, "winter.off": 0.1201, "winter.full": 0.1745 } } ],
    "source": "https://a.storyblok.com/f/151412/x/d505811345/grille-tarifaire-ecofixe-aout-26-hphc.pdf",
-   "checked": "2026-12-30"
+   "checked": "2027-01-02"
   },
   {
    "id": "charge-heures",
@@ -132,7 +132,7 @@
    "slots": [ { "row": "year", "tier": "super", "hours": [ [ "02:00", "06:00" ] ] }, { "row": "year", "tier": "off", "hours": [ [ "23:00", "02:00" ], [ "06:00", "07:00" ] ] }, { "row": "year", "tier": "full" } ],
    "grids": [ { "from": "2026-12-01", "ht": { "year.super": 0.0806, "year.off": 0.1007, "year.full": 0.1612 } } ],
    "source": "https://www.totalenergies.fr/fileadmin/Digital/Groupe/PDF/Documents_contractuels/Particuliers/Tarifs_TotalEnergies/fr/grille-tarifaire-charge-heures-particuliers.pdf",
-   "checked": "2026-12-30"
+   "checked": "2027-01-02"
   },
   {
    "id": "access-hc",
@@ -142,7 +142,7 @@
    "slots": [ { "row": "year", "tier": "off", "hours": "own" }, { "row": "year", "tier": "full" } ],
    "grids": [ { "from": "2026-12-01", "ht": { "year.off": 0.0916, "year.full": 0.1331 } } ],
    "source": "https://www.totalenergies.fr/fileadmin/Digital/Groupe/PDF/Documents_contractuels/Particuliers/Tarifs_TotalEnergies/fr/grille-tarifaire-access-particuliers.pdf",
-   "checked": "2026-12-30"
+   "checked": "2027-01-02"
   },
   {
    "id": "elec-car",
@@ -152,7 +152,7 @@
    "slots": [ { "row": "year", "tier": "off", "hours": "own" }, { "row": "year", "tier": "full" } ],
    "grids": [ { "from": "2026-08-01", "ht": { "year.off": 0.09587, "year.full": 0.19173 } } ],
    "source": "https://particuliers.engie.fr/content/dam/pdf/fiches-descriptives/fiche-descriptive-elec-car.pdf",
-   "checked": "2026-12-30"
+   "checked": "2027-01-02"
   },
   {
    "id": "primeo-hc",
@@ -162,7 +162,7 @@
    "slots": [ { "row": "year", "tier": "off", "hours": "own" }, { "row": "year", "tier": "full" } ],
    "grids": [ { "from": "2026-08-01", "ht": { "year.off": 0.09671, "year.full": 0.14051 } } ],
    "source": "https://particuliers.primeo-energie.fr/wp-content/uploads/GT-FD-Offre-Essentielle-Verte.pdf",
-   "checked": "2026-12-30"
+   "checked": "2027-01-02"
   }
  ]
 }
